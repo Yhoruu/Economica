@@ -1,0 +1,23 @@
+@model Producto
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+<div class="form-page">
+    <a asp-action="Index" class="back-link">← Volver al inventario</a>
+    <div class="form-card">
+        <p class="eyebrow">CONFIRMACIÓN</p>
+        <h1>Eliminar producto</h1>
+        <p class="muted">¿Estás seguro de que deseas eliminar este registro? Esta acción no se puede deshacer.</p>
+        <dl class="details">
+            <dt>Producto</dt><dd>@Model.Nombre</dd>
+            <dt>Precio</dt><dd>Bs @Model.Precio.ToString("N2")</dd>
+            <dt>Stock</dt><dd>@Model.Stock unidades</dd>
+            <dt>Vencimiento</dt><dd>@Model.FechaVencimiento.ToString("dd/MM/yyyy")</dd>
+        </dl>
+        <form asp-action="Delete" method="post" class="form-actions">
+            <input type="hidden" asp-for="Id" />
+            <a asp-action="Index" class="button button-light">Cancelar</a>
+            <button type="submit" class="button button-danger">Sí, eliminar</button>
+        </form>
+    </div>
+</div>

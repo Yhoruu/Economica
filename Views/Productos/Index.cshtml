@@ -1,0 +1,62 @@
+@model IEnumerable<Producto>
+@{
+    ViewData["Title"] = "Inventario";
+}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">PANEL DE CONTROL</p>
+        <h1>Inventario de productos</h1>
+        <p class="muted">Administra los productos registrados en la tienda.</p>
+    </div>
+    <a asp-action="Create" class="button button-primary">+ Nuevo producto</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert-success">@mensaje</div>
+}
+
+<section class="panel">
+    <form asp-action="Index" method="get" class="search-form">
+        <input type="text" name="buscar" value="@ViewData["Buscar"]" placeholder="Buscar producto por nombre..." />
+        <button type="submit" class="button button-dark">Buscar</button>
+        <a asp-action="Index" class="button button-light">Limpiar</a>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Vencimiento</th>
+                    <th class="actions-heading">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (!Model.Any())
+            {
+                <tr><td colspan="5" class="empty">No hay productos registrados.</td></tr>
+            }
+            else
+            {
+                @foreach (var producto in Model)
+                {
+                    <tr>
+                        <td><strong>@producto.Nombre</strong><small class="subline">Código #@producto.Id</small></td>
+                        <td>Bs @producto.Precio.ToString("N2")</td>
+                        <td><span class="stock-pill">@producto.Stock unidades</span></td>
+                        <td>@producto.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                        <td class="actions">
+                            <a asp-action="Edit" asp-route-id="@producto.Id" class="action-edit">Editar</a>
+                            <a asp-action="Delete" asp-route-id="@producto.Id" class="action-delete">Eliminar</a>
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+    <div class="table-foot">Total de productos: <strong>@Model.Count()</strong></div>
+</section>
